@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jadwal KBM Minimalis - Animated Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link rel="stylesheet" href="./asset/css/stylesheet.css">
+</head>
+
+<body class="bg-[var(--bg-light)] text-[var(--text-main)] font-sans antialiased">
+<nav class="sticky top-0 z-50 bg-[var(--white)] border-b border-[var(--border-color)] py-4 backdrop-blur-md bg-white/90">
+<div class="container mx-auto px-6 flex flex-col items-center text-center gap-1">
+<div class="flex items-center gap-3">
+<img alt="Logo Sekolah" class="w-8 h-8 rounded-[var(--radius-md)] object-cover" src="./asset/Logo.jpg+"/>
+<span class="font-bold text-xl text-[var(--primary)] tracking-tight">Project Sekolah</span>
+</div>
+<div class="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Dashboard Siswa</div>
+</div>
+</nav>
+<main class="container mx-auto px-4 py-8 max-w-5xl">
+<header class="bg-[var(--white)] rounded-[var(--radius-lg)] p-8 border border-[var(--border-color)] mb-8 shadow-[var(--shadow-sm)] flex flex-col items-center text-center">
+<div class="header-title mb-6">
+<h1 class="text-4xl font-extrabold text-[#0f172a] mb-2 tracking-tight">Jadwal KBM</h1>
+<p class="text-[var(--text-muted)] text-lg">Tahun Ajaran 2023/2024 • Semester Ganjil</p>
+</div>
+<div class="flex items-center gap-3 bg-[#135bec0d] text-[var(--primary)] px-6 py-3 rounded-full border border-[#135bec22] font-bold text-sm" id="real-time-clock">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span id="current-date">Memuat waktu...</span>
+</div>
+</header>
+<div class="tabs-outer-container flex justify-center mb-8 relative">
+<div class="tabs-container bg-[#e2e8f080] p-1.5 rounded-full inline-flex relative overflow-x-auto no-scrollbar max-w-full">
+<div class="tab-indicator absolute bg-[var(--primary)] rounded-full shadow-lg shadow-blue-500/30" id="tab-indicator" style="height: calc(100% - 12px); top: 6px; z-index: 0;"></div>
+<button class="day-tab px-8 py-2.5 rounded-full text-[var(--text-muted)] font-bold cursor-pointer relative z-10 transition-colors duration-300 whitespace-nowrap active-tab" data-day="senin">Senin</button>
+<button class="day-tab px-8 py-2.5 rounded-full text-[var(--text-muted)] font-bold cursor-pointer relative z-10 transition-colors duration-300 whitespace-nowrap" data-day="selasa">Selasa</button>
+<button class="day-tab px-8 py-2.5 rounded-full text-[var(--text-muted)] font-bold cursor-pointer relative z-10 transition-colors duration-300 whitespace-nowrap" data-day="rabu">Rabu</button>
+<button class="day-tab px-8 py-2.5 rounded-full text-[var(--text-muted)] font-bold cursor-pointer relative z-10 transition-colors duration-300 whitespace-nowrap" data-day="kamis">Kamis</button>
+<button class="day-tab px-8 py-2.5 rounded-full text-[var(--text-muted)] font-bold cursor-pointer relative z-10 transition-colors duration-300 whitespace-nowrap" data-day="jumat">Jumat</button>
+</div>
+</div>
+<div id="schedule-container">
+<div class="schedule-content active" id="content-senin">
+<div class="table-container bg-[var(--white)] rounded-[var(--radius-lg)] border border-[var(--border-color)] overflow-hidden shadow-[var(--shadow-sm)]">
+<table class="w-full text-left border-collapse mobile-stack-table">
+<thead class="bg-[#f8fafc]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] w-20 text-center">No</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Waktu</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pelajaran</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pengajar</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f1f5f9]">
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">01</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">07:30 - 09:00</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Matematika Wajib</span>
+<span class="text-sm text-[var(--text-muted)]">Ruang Lab A2</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/GG.jpg"/>
+<span class="text-sm font-medium">Indah Wahyuni, M.Pd</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567890" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">02</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">09:00 - 10:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Bahasa Inggris</span>
+<span class="text-sm text-[var(--text-muted)]">Ruang Kelas XII-C</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="/asset/thomas.jpg"/>
+<span class="text-sm font-medium">Bambang Wijaya, S.S</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567891" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="bg-[#f8fafc]">
+<td class="px-6 py-4 text-center text-[11px] font-bold text-[#94a3b8] uppercase tracking-[0.2em] italic" colspan="5">Sesi Istirahat • (10:30 - 11:00)</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">03</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">11:00 - 12:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Fisika Terapan</span>
+<span class="text-sm text-[var(--text-muted)]">Gedung Sains Lt.2</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/yuhu.jpg"/>
+<span class="text-sm font-medium">Rahmat Santoso, M.Si</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567892" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="schedule-content" id="content-selasa">
+<div class="table-container bg-[var(--white)] rounded-[var(--radius-lg)] border border-[var(--border-color)] overflow-hidden shadow-[var(--shadow-sm)]">
+<table class="w-full text-left border-collapse mobile-stack-table">
+<thead class="bg-[#f8fafc]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] w-20 text-center">No</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Waktu</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pelajaran</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pengajar</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f1f5f9]">
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">01</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">07:30 - 09:00</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Biologi Molekuler</span>
+<span class="text-sm text-[var(--text-muted)]">Lab Biologi</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/rere.jpg"/>
+<span class="text-sm font-medium">Siti Aminah, Ph.D</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567893" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="bg-[#f8fafc]">
+<td class="px-6 py-4 text-center text-[11px] font-bold text-[#94a3b8] uppercase tracking-[0.2em] italic" colspan="5">Sesi Istirahat • (09:00 - 09:15)</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">02</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">09:15 - 10:45</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Sejarah Indonesia</span>
+<span class="text-sm text-[var(--text-muted)]">Ruang Kelas XII-A</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/cool.jpg"/>
+<span class="text-sm font-medium">Agus Salim, M.Hum</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567894" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="schedule-content" id="content-rabu">
+<div class="table-container bg-[var(--white)] rounded-[var(--radius-lg)] border border-[var(--border-color)] overflow-hidden shadow-[var(--shadow-sm)]">
+<table class="w-full text-left border-collapse mobile-stack-table">
+<thead class="bg-[#f8fafc]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] w-20 text-center">No</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Waktu</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pelajaran</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pengajar</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f1f5f9]">
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">01</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">08:00 - 10:00</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Pendidikan Agama</span>
+<span class="text-sm text-[var(--text-muted)]">Masjid Sekolah</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/sultan.jpg"/>
+<span class="text-sm font-medium">Ustadz Mansur, S.Ag</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567895" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="bg-[#f8fafc]">
+<td class="px-6 py-4 text-center text-[11px] font-bold text-[#94a3b8] uppercase tracking-[0.2em] italic" colspan="5">Sesi Istirahat • (10:00 - 10:30)</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">02</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">10:30 - 12:00</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Seni Budaya</span>
+<span class="text-sm text-[var(--text-muted)]">Studio Musik</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/hehe.jpg"/>
+<span class="text-sm font-medium">Rina Melati, M.Sn</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567896" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="schedule-content" id="content-kamis">
+<div class="table-container bg-[var(--white)] rounded-[var(--radius-lg)] border border-[var(--border-color)] overflow-hidden shadow-[var(--shadow-sm)]">
+<table class="w-full text-left border-collapse mobile-stack-table">
+<thead class="bg-[#f8fafc]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] w-20 text-center">No</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Waktu</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pelajaran</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pengajar</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f1f5f9]">
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">01</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">07:30 - 09:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">PJOK / Olahraga</span>
+<span class="text-sm text-[var(--text-muted)]">Lapangan Utama</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/cool.jpg"/>
+<span class="text-sm font-medium">Budi Santoso, S.Pd</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567897" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="bg-[#f8fafc]">
+<td class="px-6 py-4 text-center text-[11px] font-bold text-[#94a3b8] uppercase tracking-[0.2em] italic" colspan="5">Sesi Istirahat • (09:30 - 10:00)</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">02</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">10:00 - 11:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Ekonomi Bisnis</span>
+<span class="text-sm text-[var(--text-muted)]">Ruang Kelas XII-D</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="./asset/thomas.jpg"/>
+<span class="text-sm font-medium">Hj. Fatimah, M.E</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567898" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="schedule-content" id="content-jumat">
+<div class="table-container bg-[var(--white)] rounded-[var(--radius-lg)] border border-[var(--border-color)] overflow-hidden shadow-[var(--shadow-sm)]">
+<table class="w-full text-left border-collapse mobile-stack-table">
+<thead class="bg-[#f8fafc]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] w-20 text-center">No</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Waktu</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pelajaran</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)]">Pengajar</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] border-b border-[var(--border-color)] text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f1f5f9]">
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">01</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">07:30 - 08:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Literasi Al-Qur'an</span>
+<span class="text-sm text-[var(--text-muted)]">Kelas Masing-masing</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMW8E0qz6qxlwatmOEvAaj7gio7gSlnSRXXqrs_FyFydDkxDsOEF8e3gMLGb_rqvAnkFFXC2wn7HGguMOpQcN0wa7P94MpI4q-gWv3Kq_OXixPDTqzjF7RpC2tMtHtlc75PaQlWxWouYksla0xfXqjmpMjszRYl98-V3-q1GPm6EHy4USiWO83IXNyVcITZCqrRUjZfHluvESGO783weupETRKNSdrfFE4bPUX9tCDBBwdw3TbcpnVZ3VBmGowqlzzgatzIQPBlwqw"/>
+<span class="text-sm font-medium">Wali Kelas XII</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567899" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] transition-colors">
+<td class="px-6 py-6 text-[var(--text-muted)] font-bold text-center" data-label="No">02</td>
+<td class="px-6 py-6 font-bold text-[#334155] whitespace-nowrap" data-label="Waktu">08:30 - 10:30</td>
+<td class="px-6 py-6" data-label="Pelajaran">
+<span class="block font-bold text-[#0f172a] text-lg">Informatika</span>
+<span class="text-sm text-[var(--text-muted)]">Lab Komputer 01</span>
+</td>
+<td class="px-6 py-6" data-label="Pengajar">
+<div class="flex items-center gap-3">
+<img alt="Guru" class="w-10 h-10 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTD7uQaP7ijCkyEBkjnwMLzyPbC0oEyFH00QcE0tUns2jb-Rt7P6gQGOyCFIvk6zVzzFa4BwUF4wql-iHi-_52aEJ8-3Z4kFsZCLkx-rT1uwfWZbUb-M723eLVkIoL_NlHOYehB3iydLuY19igMFuHrtQiYFMIzYzOKNH8dDJpP5v5jjCMxihbAis1Yd7vcM-TIklJcKfTPesOSjutRaQ16GBLwwegdwpK5dKd1QQ_UCyhJDyRutwaUDPCmqFHyd6zSa0fM3YwIKyr"/>
+<span class="text-sm font-medium">Eko Prasetyo, S.Kom</span>
+</div>
+</td>
+<td class="px-6 py-6 text-center" data-label="Aksi">
+<a class="ripple-effect bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm inline-block" href="https://wa.me/6281234567800" target="_blank">HUBUNGI</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="mt-10 flex flex-col md:flex-row justify-center items-center gap-6 text-sm text-[var(--text-muted)] font-medium">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 bg-[#10b981] rounded-full animate-pulse"></div>
+                Status: Sistem Aktif
+            </div>
+<div class="hidden md:block w-1.5 h-1.5 bg-[#cbd5e1] rounded-full"></div>
+<div id="stats-display">Menghitung mata pelajaran...</div>
+</div>
+</main>
+<footer class="py-16 border-t border-[var(--border-color)] mt-20 text-center text-[var(--text-muted)] text-sm">
+<div class="container mx-auto px-6">
+<p>© 2023 Jadwal KBM • Developed for <span class="font-bold text-[#1e293b]">Project Sekolah</span></p>
+<p class="mt-2">Copyright by <span class="font-semibold text-[var(--primary)]">Yura Geno</span></p>
+</div>
+</footer>
+<script src="./asset/js/script.js"></script>
+</body>
+</html>
